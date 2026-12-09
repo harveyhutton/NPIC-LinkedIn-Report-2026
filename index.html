@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NPIC on LinkedIn — Year One Report</title>
+<meta name="description" content="LinkedIn content performance report for the National Potato Innovation Centre (NPIC), December 2025 – December 2026.">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f6f4ef; --surface: #ffffff; --surface-2: #f0ede5; --border: #e2ddd1;
+    --text: #1d1b17; --text-2: #5f5a50; --text-3: #8a8477;
+    --accent: #2f5d3a; --accent-soft: #e3ece2;
+    --series-1: #257de0; --grid: #ebe7de; --good: #0a7f2e;
+    --shadow: 0 1px 2px rgba(40,30,10,.05), 0 4px 16px rgba(40,30,10,.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) {
+      color-scheme: dark;
+      --bg: #14130f; --surface: #1c1b17; --surface-2: #25231e; --border: #33312a;
+      --text: #efece4; --text-2: #b0ab9e; --text-3: #847f72;
+      --accent: #8fc79a; --accent-soft: #23301f;
+      --series-1: #338ced; --grid: #2a2823; --good: #4cc56a; --shadow: none;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #14130f; --surface: #1c1b17; --surface-2: #25231e; --border: #33312a;
+    --text: #efece4; --text-2: #b0ab9e; --text-3: #847f72;
+    --accent: #8fc79a; --accent-soft: #23301f;
+    --series-1: #338ced; --grid: #2a2823; --good: #4cc56a; --shadow: none;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { font-family: ui-serif, Georgia, "Times New Roman", serif; font-weight: 600; letter-spacing: -.01em; margin: 0; }
+  a { color: inherit; }
+
+  header.hero { padding: 56px 0 36px; border-bottom: 1px solid var(--border); }
+  .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .eyebrow { display: inline-flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .eyebrow svg { width: 18px; height: 18px; }
+  .hero h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.08; margin: 14px 0; max-width: 18ch; }
+  .hero p.lede { font-size: 18px; color: var(--text-2); max-width: 64ch; margin: 0; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 22px; font-size: 14px; color: var(--text-2); }
+  .meta strong { color: var(--text); font-weight: 600; }
+  .theme-btn { border: 1px solid var(--border); background: var(--surface); color: var(--text-2); border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+  .theme-btn:hover { color: var(--text); }
+
+  section { padding: 44px 0 8px; }
+  .section-head { margin-bottom: 18px; }
+  .section-head h2 { font-size: 26px; }
+  .section-head p { margin: 4px 0 0; color: var(--text-2); font-size: 15px; max-width: 64ch; }
+
+  .kpis { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+  @media (max-width: 1000px) { .kpis { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 560px) { .kpis { grid-template-columns: repeat(2, 1fr); } .kpi .value { font-size: 26px !important; } }
+  .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 18px 16px; box-shadow: var(--shadow); }
+  .kpi .label { font-size: 13px; color: var(--text-2); font-weight: 500; }
+  .kpi .value { font-size: 32px; font-weight: 650; line-height: 1.15; margin: 6px 0 4px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .kpi .sub { font-size: 13px; color: var(--text-3); }
+  .kpi .sub .up { color: var(--good); font-weight: 600; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-2 > .wide { grid-column: span 1; }
+  @media (max-width: 880px) { .grid-2 { grid-template-columns: 1fr; } }
+  .stack { display: grid; gap: 16px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px 20px 16px; box-shadow: var(--shadow); min-width: 0; }
+  .card-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+  .card h3 { font-size: 18px; }
+  .card .hint { font-size: 13px; color: var(--text-2); margin-top: 2px; }
+  .takeaway { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--border); font-size: 14px; color: var(--text-2); }
+  .takeaway strong { color: var(--text); }
+  .controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .seg { display: inline-flex; flex-wrap: wrap; background: var(--surface-2); border-radius: 9px; padding: 3px; gap: 2px; }
+  .seg button { border: 0; background: transparent; color: var(--text-2); font: inherit; font-size: 13px; padding: 5px 10px; border-radius: 7px; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,.08); font-weight: 600; }
+  .link-btn { border: 0; background: none; color: var(--text-2); font: inherit; font-size: 13px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; padding: 4px 2px; }
+  .link-btn:hover { color: var(--text); }
+
+  .chart { position: relative; width: 100%; }
+  .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .chart text { fill: var(--text-2); font-size: 12px; font-family: inherit; }
+  .chart .axis-line { stroke: var(--border); }
+  .chart .gridline { stroke: var(--grid); }
+  .chart .annot { fill: var(--text-3); font-size: 11px; }
+  .chart .annot-line { stroke: var(--text-3); stroke-dasharray: 2 3; }
+
+  table.data { width: 100%; border-collapse: collapse; font-size: 14px; }
+  table.data th, table.data td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  table.data th { font-weight: 600; color: var(--text-2); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+  table.data td.r, table.data th.r { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  table.data tr:last-child td { border-bottom: 0; }
+  table.data a { text-decoration: none; font-weight: 500; }
+  table.data a:hover { text-decoration: underline; }
+  .table-wrap { overflow-x: auto; }
+
+  .hbars { display: grid; gap: 12px; }
+  .hbar { display: grid; grid-template-columns: minmax(120px, 44%) 1fr auto; gap: 10px; align-items: center; font-size: 14px; }
+  .hbar .name { color: var(--text); line-height: 1.3; }
+  .hbar .name small { display: block; color: var(--text-3); font-size: 12px; }
+  .hbar .track { height: 12px; background: var(--surface-2); border-radius: 4px; overflow: hidden; }
+  .hbar .fill { display: block; height: 100%; background: var(--series-1); border-radius: 0 4px 4px 0; }
+  .hbar .val { color: var(--text); font-variant-numeric: tabular-nums; min-width: 5ch; text-align: right; font-weight: 600; }
+
+  .pill { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+  .rank { color: var(--text-3); font-variant-numeric: tabular-nums; width: 2ch; }
+  .post-meta { margin-top: 4px; font-size: 12px; color: var(--text-3); display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  .timeline li { display: grid; grid-template-columns: 92px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .timeline li:last-child { border-bottom: 0; }
+  .timeline .when { font-size: 13px; font-weight: 600; color: var(--accent); padding-top: 2px; }
+  .timeline h4 { margin: 0 0 2px; font-size: 15px; }
+  .timeline p { margin: 0; font-size: 14px; color: var(--text-2); }
+  .recs { counter-reset: rec; display: grid; gap: 14px; }
+  .rec { counter-increment: rec; display: grid; grid-template-columns: 34px 1fr; gap: 12px; }
+  .rec::before { content: counter(rec); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 14px; }
+  .rec h4 { margin: 3px 0 2px; font-size: 15px; }
+  .rec p { margin: 0; font-size: 14px; color: var(--text-2); }
+
+  #tip { position: fixed; pointer-events: none; z-index: 10; background: var(--text); color: var(--bg); padding: 8px 10px; border-radius: 8px; font-size: 13px; line-height: 1.4; box-shadow: 0 6px 20px rgba(0,0,0,.18); opacity: 0; transform: translateY(4px); transition: opacity .12s, transform .12s; max-width: 260px; }
+  #tip.show { opacity: 1; transform: none; }
+  #tip b { font-variant-numeric: tabular-nums; }
+
+  footer { margin-top: 56px; padding: 28px 0 48px; border-top: 1px solid var(--border); color: var(--text-3); font-size: 13px; }
+  footer p { margin: 0 0 8px; max-width: 90ch; }
+
+  @media print {
+    .theme-btn, .controls { display: none !important; }
+    body { background: #fff; }
+    .card, .kpi { box-shadow: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<script>
+/* ==========================================================================
+   REPORT DATA, taken from the LinkedIn Page content export
+   (Analytics → Content → Export, 8 Dec 2025 – 7 Dec 2026).
+   Totals, rates and charts on the page are all worked out from these figures.
+   Engagement = clicks + reactions + comments + reposts (LinkedIn's definition).
+   ========================================================================== */
+const REPORT = {
+  pageName: "National Potato Innovation Centre (NPIC)",
+  period: "8 December 2025 – 7 December 2026",
+  preparedBy: "NPIC Communications",
+  published: "December 2026",
+  linkedinUrl: "https://www.linkedin.com/company/",   // ← add the page URL
+
+  months: [
+    {"label": "Dec ’25", "full": "December 2025", "impressions": 1769, "clicks": 373, "reactions": 44, "comments": 0, "reposts": 0, "posts": 4, "partial": "8–31 Dec only"},
+    {"label": "Jan", "full": "January 2026", "impressions": 4728, "clicks": 227, "reactions": 113, "comments": 1, "reposts": 1, "posts": 6},
+    {"label": "Feb", "full": "February 2026", "impressions": 8629, "clicks": 279, "reactions": 122, "comments": 5, "reposts": 0, "posts": 7},
+    {"label": "Mar", "full": "March 2026", "impressions": 9792, "clicks": 501, "reactions": 194, "comments": 5, "reposts": 3, "posts": 7},
+    {"label": "Apr", "full": "April 2026", "impressions": 11019, "clicks": 497, "reactions": 324, "comments": 29, "reposts": 7, "posts": 7},
+    {"label": "May", "full": "May 2026", "impressions": 15239, "clicks": 531, "reactions": 342, "comments": 9, "reposts": 11, "posts": 12},
+    {"label": "Jun", "full": "June 2026", "impressions": 14646, "clicks": 420, "reactions": 375, "comments": 14, "reposts": 1, "posts": 9},
+    {"label": "Jul", "full": "July 2026", "impressions": 16648, "clicks": 548, "reactions": 399, "comments": 1, "reposts": 2, "posts": 10},
+    {"label": "Aug", "full": "August 2026", "impressions": 18571, "clicks": 1082, "reactions": 466, "comments": 10, "reposts": 8, "posts": 9},
+    {"label": "Sep", "full": "September 2026", "impressions": 8347, "clicks": 298, "reactions": 169, "comments": 3, "reposts": 3, "posts": 5},
+    {"label": "Oct", "full": "October 2026", "impressions": 10605, "clicks": 240, "reactions": 231, "comments": 3, "reposts": 0, "posts": 6},
+    {"label": "Nov", "full": "November 2026", "impressions": 14421, "clicks": 496, "reactions": 341, "comments": 10, "reposts": 4, "posts": 11},
+    {"label": "Dec ’26", "full": "December 2026", "impressions": 1901, "clicks": 67, "reactions": 68, "comments": 2, "reposts": 1, "posts": 1, "partial": "1–7 Dec only"}
+  ],
+  weeks: [ // [week starting, impressions]
+    ["08 Dec 2025", 623],
+    ["15 Dec 2025", 723],
+    ["22 Dec 2025", 256],
+    ["29 Dec 2025", 321],
+    ["05 Jan 2026", 940],
+    ["12 Jan 2026", 605],
+    ["19 Jan 2026", 1832],
+    ["26 Jan 2026", 1334],
+    ["02 Feb 2026", 549],
+    ["09 Feb 2026", 552],
+    ["16 Feb 2026", 1312],
+    ["23 Feb 2026", 6278],
+    ["02 Mar 2026", 964],
+    ["09 Mar 2026", 2208],
+    ["16 Mar 2026", 4440],
+    ["23 Mar 2026", 1484],
+    ["30 Mar 2026", 1090],
+    ["06 Apr 2026", 5781],
+    ["13 Apr 2026", 2128],
+    ["20 Apr 2026", 1777],
+    ["27 Apr 2026", 936],
+    ["04 May 2026", 1403],
+    ["11 May 2026", 4294],
+    ["18 May 2026", 4249],
+    ["25 May 2026", 5097],
+    ["01 Jun 2026", 4657],
+    ["08 Jun 2026", 1910],
+    ["15 Jun 2026", 4769],
+    ["22 Jun 2026", 2224],
+    ["29 Jun 2026", 3283],
+    ["06 Jul 2026", 3737],
+    ["13 Jul 2026", 3313],
+    ["20 Jul 2026", 4812],
+    ["27 Jul 2026", 3045],
+    ["03 Aug 2026", 6054],
+    ["10 Aug 2026", 4979],
+    ["17 Aug 2026", 3787],
+    ["24 Aug 2026", 2970],
+    ["31 Aug 2026", 2277],
+    ["07 Sep 2026", 1379],
+    ["14 Sep 2026", 2588],
+    ["21 Sep 2026", 1454],
+    ["28 Sep 2026", 1319],
+    ["05 Oct 2026", 2003],
+    ["12 Oct 2026", 2259],
+    ["19 Oct 2026", 4098],
+    ["26 Oct 2026", 2043],
+    ["02 Nov 2026", 2863],
+    ["09 Nov 2026", 2749],
+    ["16 Nov 2026", 2940],
+    ["23 Nov 2026", 5461],
+    ["30 Nov 2026", 1913]
+  ],
+  posts: [
+    {"date": "03 Dec 2026", "title": "🥔 NPIC at British Potato Confex 2026!", "type": "Events & conferences", "impressions": 1046, "clicks": 29, "reactions": 35, "comments": 0, "reposts": 2, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7534187299840888832"},
+    {"date": "25 Nov 2026", "title": "🌏 Strengthening international collaborations in potato research", "type": "International collaboration", "impressions": 1109, "clicks": 31, "reactions": 29, "comments": 1, "reposts": 0, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7531338210732318721"},
+    {"date": "25 Nov 2026", "title": "🔬 Research Spotlight | Alasdair Chisholm - CIC-START PhD Researcher", "type": "People & visits", "impressions": 636, "clicks": 23, "reactions": 16, "comments": 0, "reposts": 2, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7531288481478856705"},
+    {"date": "23 Nov 2026", "title": "🌕Potatoes on the Moon?! 🥔", "type": "Science explainers", "impressions": 3970, "clicks": 145, "reactions": 124, "comments": 3, "reposts": 11, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7530563369121202178"},
+    {"date": "19 Nov 2026", "title": "📢 In case you missed it! | What does the future of horticulture look like?", "type": "Events & conferences", "impressions": 420, "clicks": 3, "reactions": 5, "comments": 0, "reposts": 1, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7529196912173006848"},
+    {"date": "18 Nov 2026", "title": "🔬 Research Spotlight | Craig C. - CIC-START PhD Researcher", "type": "People & visits", "impressions": 1490, "clicks": 58, "reactions": 29, "comments": 1, "reposts": 0, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7528751380971339776"},
+    {"date": "15 Nov 2026", "title": "📢 Driving the future of the potato industry through research, collaboration and skills development.", "type": "People & visits", "impressions": 1196, "clicks": 62, "reactions": 23, "comments": 0, "reposts": 0, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7527664204619624448"},
+    {"date": "12 Nov 2026", "title": "Our Director Ian Toth, alongside Matthew Back (Harper Adams University) and Dan Squair, PhD FHEA (CIC-START…", "type": "Events & conferences", "impressions": 724, "clicks": 25, "reactions": 10, "comments": 0, "reposts": 1, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7526573505363001344"},
+    {"date": "11 Nov 2026", "title": "Can we breed a potato for a world that doesn't exist yet? 🥔", "type": "Science explainers", "impressions": 1294, "clicks": 23, "reactions": 35, "comments": 1, "reposts": 1, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7526214893839060993"},
+    {"date": "06 Nov 2026", "title": "A fantastic experience at the 13th World Potato Congress 2026 in Kenya! 🥔", "type": "International collaboration", "impressions": 1836, "clicks": 80, "reactions": 43, "comments": 2, "reposts": 3, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7524402946869022723"},
+    {"date": "04 Nov 2026", "title": "Reminder that our Director Ian Toth, will be speaking in 2 weeks at the British Potato Confex 2026! 🥔 📊 Stay…", "type": "Events & conferences", "impressions": 582, "clicks": 12, "reactions": 8, "comments": 0, "reposts": 3, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7523742344110768128"},
+    {"date": "04 Nov 2026", "title": "🔬 Research Spotlight | Calvince Orage – CIC-START PhD Researcher", "type": "People & visits", "impressions": 703, "clicks": 47, "reactions": 22, "comments": 4, "reposts": 2, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7523677960776863744"},
+    {"date": "29 Oct 2026", "title": "One of the world's most important crops rarely gets the credit it deserves 🥔", "type": "Science explainers", "impressions": 1594, "clicks": 28, "reactions": 53, "comments": 0, "reposts": 4, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7521503631771127809"},
+    {"date": "22 Oct 2026", "title": "⛰️ From the Andes to Scotland: Exploring potato diversity for a climate-resilient future 🥔", "type": "Science explainers", "impressions": 1644, "clicks": 37, "reactions": 32, "comments": 1, "reposts": 3, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7518959670116679680"},
+    {"date": "21 Oct 2026", "title": "🥔 Did you know potato breeding is like herding cats? 🐈", "type": "Science explainers", "impressions": 2573, "clicks": 46, "reactions": 36, "comments": 0, "reposts": 3, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7518589660835790848"},
+    {"date": "16 Oct 2026", "title": "🌍 Innovate today. Nourish tomorrow.", "type": "Awareness days & seasonal", "impressions": 583, "clicks": 9, "reactions": 19, "comments": 0, "reposts": 3, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7516785149389467649"},
+    {"date": "14 Oct 2026", "title": "🥔 What can this summer’s potato losses tell us about the future of the crop?", "type": "Science explainers", "impressions": 2376, "clicks": 46, "reactions": 70, "comments": 2, "reposts": 1, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7516067798595555328"},
+    {"date": "07 Oct 2026", "title": "🥔 Back in June, we took potato research to Yunnan.", "type": "International collaboration", "impressions": 1988, "clicks": 80, "reactions": 38, "comments": 0, "reposts": 1, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7513519883763220481"},
+    {"date": "29 Sep 2026", "title": "🥔 What if we could get more from every potato we grow?", "type": "Science explainers", "impressions": 1200, "clicks": 13, "reactions": 27, "comments": 1, "reposts": 4, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7510620700777402368"},
+    {"date": "23 Sep 2026", "title": "🥔 Putting potatoes in the spotlight", "type": "Science explainers", "impressions": 948, "clicks": 30, "reactions": 23, "comments": 1, "reposts": 1, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7508442687944007681"},
+    {"date": "16 Sep 2026", "title": "We were delighted to welcome Prof. Anne Ferguson-Smith, BBSRC Executive Chair, and Dr Riaz Bhunnoo, Associate…", "type": "People & visits", "impressions": 2490, "clicks": 95, "reactions": 50, "comments": 0, "reposts": 3, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7505913750210793472"},
+    {"date": "08 Sep 2026", "title": "💧 Water security is becoming an increasingly important part of the future of potato production.", "type": "Science explainers", "impressions": 1251, "clicks": 19, "reactions": 40, "comments": 0, "reposts": 5, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7503014548317204480"},
+    {"date": "03 Sep 2026", "title": "🥔 A look back at Potatoes in Practice 2026", "type": "Events & conferences", "impressions": 1230, "clicks": 50, "reactions": 47, "comments": 2, "reposts": 5, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7501244952341876736"},
+    {"date": "25 Aug 2026", "title": "🌍🥔 Accelerating the future of potato breeding", "type": "Research, funding & opportunities", "impressions": 2685, "clicks": 55, "reactions": 60, "comments": 2, "reposts": 3, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7497933291887484928"},
+    {"date": "18 Aug 2026", "title": "🥔🌱 Exploring the future of potato in Peru", "type": "International collaboration", "impressions": 2504, "clicks": 160, "reactions": 64, "comments": 1, "reposts": 4, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7495396594641707008"},
+    {"date": "14 Aug 2026", "title": "That’s a wrap on Potatoes in Practice! 🥔☀️", "type": "Events & conferences", "impressions": 1648, "clicks": 92, "reactions": 52, "comments": 0, "reposts": 0, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7493981009949048833"},
+    {"date": "12 Aug 2026", "title": "Potatoes in Practice 2026", "type": "Events & conferences", "impressions": 757, "clicks": 30, "reactions": 24, "comments": 2, "reposts": 3, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7493244957496016896"},
+    {"date": "11 Aug 2026", "title": "📢 Registration and abstract submissions are now open for the 23rd EAPR Triennial Conference, taking place in…", "type": "Events & conferences", "impressions": 1679, "clicks": 106, "reactions": 45, "comments": 1, "reposts": 4, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7492867451035156480"},
+    {"date": "10 Aug 2026", "title": "🥔 Potato viruses can have a significant impact on crop health, yield and seed quality, making reliable…", "type": "Research, funding & opportunities", "impressions": 1133, "clicks": 360, "reactions": 22, "comments": 0, "reposts": 5, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7492512575784472576"},
+    {"date": "06 Aug 2026", "title": "Does planting date really make a difference to potato yields? 🥔", "type": "Science explainers", "impressions": 3682, "clicks": 177, "reactions": 55, "comments": 4, "reposts": 4, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7491063076402774016"},
+    {"date": "05 Aug 2026", "title": "Heading to Potatoes in Practice next week?", "type": "Events & conferences", "impressions": 871, "clicks": 12, "reactions": 17, "comments": 0, "reposts": 5, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7490681759957823488"},
+    {"date": "04 Aug 2026", "title": "🪱 New project to help tackle the growing threat of wireworm in potatoes", "type": "Research, funding & opportunities", "impressions": 2113, "clicks": 105, "reactions": 36, "comments": 0, "reposts": 3, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7490338309110493184"},
+    {"date": "30 Jul 2026", "title": "📢Potatoes in Practice 2026 - 2 weeks to go!", "type": "Events & conferences", "impressions": 1138, "clicks": 29, "reactions": 14, "comments": 0, "reposts": 4, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7488511222007386112"},
+    {"date": "28 Jul 2026", "title": "🐕 Could dogs help detect potato diseases?", "type": "Science explainers", "impressions": 1564, "clicks": 23, "reactions": 31, "comments": 0, "reposts": 4, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7487813931642781696"},
+    {"date": "23 Jul 2026", "title": "🌱 Seminar programme announced for Potatoes in Practice 2026!", "type": "Events & conferences", "impressions": 2000, "clicks": 38, "reactions": 30, "comments": 0, "reposts": 2, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7485974644903215104"},
+    {"date": "22 Jul 2026", "title": "💧 Water is fundamental to the future of British potato production.", "type": "Science explainers", "impressions": 1686, "clicks": 20, "reactions": 12, "comments": 0, "reposts": 1, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7485684551718060032"},
+    {"date": "21 Jul 2026", "title": "Our director, Ian Toth recently had the opportunity to visit SPK Finnish Seed Potato Centre Ltd in Tyrnava,…", "type": "International collaboration", "impressions": 1569, "clicks": 70, "reactions": 37, "comments": 0, "reposts": 2, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7485264848591728640"},
+    {"date": "16 Jul 2026", "title": "🥔 One month to go until Potatoes in Practice!", "type": "Events & conferences", "impressions": 920, "clicks": 60, "reactions": 25, "comments": 0, "reposts": 6, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7483445378994974723"},
+    {"date": "14 Jul 2026", "title": "Last week, our Director Ian Toth attended the European Association of Potato Research (EAPR) Pathology and…", "type": "Events & conferences", "impressions": 1736, "clicks": 30, "reactions": 43, "comments": 0, "reposts": 1, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7482720632963670016"},
+    {"date": "09 Jul 2026", "title": "Last week, the National Potato Innovation Centre (NPIC), hosted by The James Hutton Institute, joined forces…", "type": "Events & conferences", "impressions": 2544, "clicks": 147, "reactions": 48, "comments": 0, "reposts": 2, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7480908755027722240"},
+    {"date": "06 Jul 2026", "title": "🥔 Great to see the Commonwealth Potato Collection (CPC) highlighted by the Scottish Government in a recent…", "type": "Research, funding & opportunities", "impressions": 1697, "clicks": 31, "reactions": 56, "comments": 0, "reposts": 3, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7479836597950033920"},
+    {"date": "02 Jul 2026", "title": "It was a pleasure to be part of this year's Royal Highland Show! 🌱🥔", "type": "Events & conferences", "impressions": 2408, "clicks": 131, "reactions": 41, "comments": 1, "reposts": 2, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7478417294587760640"},
+    {"date": "30 Jun 2026", "title": "🎮🥔 Can a game help tell the story of potato science?", "type": "Science explainers", "impressions": 1358, "clicks": 28, "reactions": 24, "comments": 0, "reposts": 3, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7477673560354848769"},
+    {"date": "29 Jun 2026", "title": "Six months ago, we launched the National Potato Innovation Centre (NPIC)'s LinkedIn page by sharing this…", "type": "Awareness days & seasonal", "impressions": 182, "clicks": 35, "reactions": 5, "comments": 0, "reposts": 1, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7477361103866552320"},
+    {"date": "24 Jun 2026", "title": "📢 The GB Potato Summit is almost here.", "type": "Events & conferences", "impressions": 1494, "clicks": 26, "reactions": 27, "comments": 1, "reposts": 2, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7475502996504686592"},
+    {"date": "16 Jun 2026", "title": "🥔🔬We're pleased to see BBSRC funding awarded to researchers at The James Hutton Institute for a new project…", "type": "Research, funding & opportunities", "impressions": 5328, "clicks": 142, "reactions": 184, "comments": 12, "reposts": 7, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7472588807046074368"},
+    {"date": "09 Jun 2026", "title": "📢 Thinking about attending Potatoes in Practice 2026?", "type": "Events & conferences", "impressions": 1056, "clicks": 11, "reactions": 22, "comments": 0, "reposts": 7, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7470067232576786433"},
+    {"date": "05 Jun 2026", "title": "Bringing together growers, researchers and policymakers to address the challenges facing the UK potato sector.", "type": "Events & conferences", "impressions": 369, "clicks": 18, "reactions": 9, "comments": 0, "reposts": 0, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7468639157993705472"},
+    {"date": "05 Jun 2026", "title": "World Environment Day 🌍", "type": "Awareness days & seasonal", "impressions": 480, "clicks": 2, "reactions": 9, "comments": 0, "reposts": 1, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7468587523569799168"},
+    {"date": "04 Jun 2026", "title": "Last week, we hosted a seminar to celebrate International Day of Potato, bringing together experts from…", "type": "Events & conferences", "impressions": 883, "clicks": 21, "reactions": 14, "comments": 0, "reposts": 4, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7468213729663451136"},
+    {"date": "02 Jun 2026", "title": "Last week we were pleased to host Dr Martina Stromvik for a seminar at the National Potato Innovation Centre…", "type": "Events & conferences", "impressions": 1885, "clicks": 94, "reactions": 45, "comments": 1, "reposts": 2, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7467500359461060608"},
+    {"date": "30 May 2026", "title": "🥔 Celebrating International Day of Potato 🥔", "type": "Awareness days & seasonal", "impressions": 1190, "clicks": 26, "reactions": 68, "comments": 0, "reposts": 2, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7466413117237882880"},
+    {"date": "28 May 2026", "title": "🌍 Tomorrow: The Changing World of Potatoes 🥔", "type": "Events & conferences", "impressions": 1247, "clicks": 20, "reactions": 10, "comments": 0, "reposts": 4, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7465688373001752577"},
+    {"date": "27 May 2026", "title": "GB Potato Summit: Shaping the Future of the Industry 🚀", "type": "Events & conferences", "impressions": 1145, "clicks": 18, "reactions": 28, "comments": 0, "reposts": 3, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7465311074804891649"},
+    {"date": "26 May 2026", "title": "🌱 Last week, the National Potato Innovation Centre (NPIC) welcomed a group of Austrian farmers to The James…", "type": "People & visits", "impressions": 1069, "clicks": 71, "reactions": 26, "comments": 0, "reposts": 2, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7464978648790556672"},
+    {"date": "22 May 2026", "title": "⏳ One week to go: The Changing World of Potatoes", "type": "Events & conferences", "impressions": 1405, "clicks": 36, "reactions": 28, "comments": 0, "reposts": 1, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7463514017274368000"},
+    {"date": "19 May 2026", "title": "🥔 The Changing World of Potatoes", "type": "Events & conferences", "impressions": 1048, "clicks": 33, "reactions": 24, "comments": 0, "reposts": 3, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7462426885248110592"},
+    {"date": "18 May 2026", "title": "🐾🤖 SPOT is coming to Potatoes in Practice 2026", "type": "Events & conferences", "impressions": 3311, "clicks": 175, "reactions": 48, "comments": 1, "reposts": 8, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7462140028341723136"},
+    {"date": "15 May 2026", "title": "🎤 Speaker Announcement: The Changing World of Potatoes", "type": "Events & conferences", "impressions": 2440, "clicks": 88, "reactions": 47, "comments": 2, "reposts": 10, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7460977323845206017"},
+    {"date": "13 May 2026", "title": "A simple idea from a holiday kitchen with a bigger message 🍽️", "type": "Science explainers", "impressions": 2038, "clicks": 32, "reactions": 26, "comments": 0, "reposts": 5, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7460282774621659136"},
+    {"date": "12 May 2026", "title": "🌱International Day of Plant Health - Protecting the crops that feed the world", "type": "Awareness days & seasonal", "impressions": 781, "clicks": 14, "reactions": 31, "comments": 0, "reposts": 2, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7459878811090862081"},
+    {"date": "11 May 2026", "title": "We’re pleased to announce an upcoming webinar, The Changing World of Potatoes, organised by the National…", "type": "Events & conferences", "impressions": 874, "clicks": 59, "reactions": 21, "comments": 1, "reposts": 5, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7459565515842387969"},
+    {"date": "06 May 2026", "title": "Hidden within the Commonwealth Potato Collection is the key to the future of one of the world’s most…", "type": "Science explainers", "impressions": 1075, "clicks": 13, "reactions": 22, "comments": 0, "reposts": 5, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7457712021783089152"},
+    {"date": "29 Apr 2026", "title": "🥔 Potatoes in Practice 2026 - Register Now", "type": "Events & conferences", "impressions": 990, "clicks": 22, "reactions": 12, "comments": 1, "reposts": 5, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7455163998724898816"},
+    {"date": "22 Apr 2026", "title": "Still time to secure your static machinery and gazebo spots!", "type": "Events & conferences", "impressions": 0, "clicks": 0, "reactions": 0, "comments": 0, "reposts": 0, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7452669297904005120"},
+    {"date": "21 Apr 2026", "title": "Did you know the UK is home to one of the world’s most important potato collections?", "type": "Science explainers", "impressions": 1121, "clicks": 27, "reactions": 44, "comments": 0, "reposts": 2, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7452272463054458880"},
+    {"date": "14 Apr 2026", "title": "🌱 Celebrating Plant Appreciation Day 🌱", "type": "Awareness days & seasonal", "impressions": 668, "clicks": 12, "reactions": 23, "comments": 0, "reposts": 1, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7449731946496233472"},
+    {"date": "10 Apr 2026", "title": "🌱 Everyone’s a Seed – where science meets storytelling", "type": "Science explainers", "impressions": 1419, "clicks": 49, "reactions": 28, "comments": 2, "reposts": 6, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7448278602401435648"},
+    {"date": "08 Apr 2026", "title": "We’re delighted to announce that Professor Ingo Hein has been appointed Deputy Director of the National…", "type": "People & visits", "impressions": 5833, "clicks": 269, "reactions": 175, "comments": 19, "reposts": 3, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7447572700719407104"},
+    {"date": "07 Apr 2026", "title": "Together for health. Stand with science. 🌍🔬", "type": "Awareness days & seasonal", "impressions": 496, "clicks": 24, "reactions": 19, "comments": 0, "reposts": 1, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7447187679894614017"},
+    {"date": "31 Mar 2026", "title": "Potatoes are a cornerstone of UK food security, but production is under growing pressure.", "type": "Science explainers", "impressions": 553, "clicks": 12, "reactions": 15, "comments": 0, "reposts": 1, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7444647200527200256"},
+    {"date": "26 Mar 2026", "title": "🥔 Tackling PCN Together: Collaboration in Action at PCN Action Scotland", "type": "Events & conferences", "impressions": 1546, "clicks": 260, "reactions": 58, "comments": 0, "reposts": 3, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7442857903528624128"},
+    {"date": "18 Mar 2026", "title": "🥔 A strong turnout and valuable discussions at the SSCR Potato Winter Meeting 2026", "type": "Events & conferences", "impressions": 858, "clicks": 6, "reactions": 7, "comments": 0, "reposts": 1, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7439963634669285376"},
+    {"date": "18 Mar 2026", "title": "Connecting the European potato research community", "type": "International collaboration", "impressions": 533, "clicks": 23, "reactions": 21, "comments": 0, "reposts": 0, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7439947503535476737"},
+    {"date": "16 Mar 2026", "title": "We were pleased to welcome Dr Isabel Webb, Deputy Director for Technology Strategy and Security at the…", "type": "People & visits", "impressions": 3695, "clicks": 177, "reactions": 71, "comments": 0, "reposts": 3, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7439236345807421440"},
+    {"date": "11 Mar 2026", "title": "Pillar 3: Innovative Potato Products", "type": "Science explainers", "impressions": 885, "clicks": 51, "reactions": 17, "comments": 0, "reposts": 2, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7437425861412216832"},
+    {"date": "09 Mar 2026", "title": "The upcoming SSCR Potato Winter Meeting 2026 will bring together researchers, farmers, agronomists and…", "type": "Events & conferences", "impressions": 1667, "clicks": 34, "reactions": 23, "comments": 0, "reposts": 2, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7436693541432692736"},
+    {"date": "24 Feb 2026", "title": "🌱 Our second pillar: Resilient Production Systems", "type": "Science explainers", "impressions": 1390, "clicks": 68, "reactions": 55, "comments": 1, "reposts": 5, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7431990030769987584"},
+    {"date": "23 Feb 2026", "title": "Potatoes are good for more than just chips – they could hold the key to food security around the world!", "type": "Science explainers", "impressions": 217, "clicks": 3, "reactions": 3, "comments": 2, "reposts": 0, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7431714860989816832"},
+    {"date": "23 Feb 2026", "title": "🎓 Two new PhD opportunities strengthening UK potato innovation", "type": "Research, funding & opportunities", "impressions": 5905, "clicks": 177, "reactions": 38, "comments": 2, "reposts": 3, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7431624050453409792"},
+    {"date": "22 Feb 2026", "title": "📍 Crop Protection in Northern Britain | 26 February 2026", "type": "Events & conferences", "impressions": 496, "clicks": 29, "reactions": 11, "comments": 0, "reposts": 0, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7431291672090812416"},
+    {"date": "18 Feb 2026", "title": "⏳ Final reminder!", "type": "Events & conferences", "impressions": 801, "clicks": 9, "reactions": 3, "comments": 0, "reposts": 3, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7429823279252713472"},
+    {"date": "11 Feb 2026", "title": "🌱 Planning to showcase varieties, trials or kit in action at #PotatoesInPractice26?", "type": "Events & conferences", "impressions": 231, "clicks": 5, "reactions": 4, "comments": 0, "reposts": 0, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7427272651355623424"},
+    {"date": "09 Feb 2026", "title": "📍 National Virus Forum | 11 February 2026", "type": "Events & conferences", "impressions": 343, "clicks": 10, "reactions": 9, "comments": 0, "reposts": 1, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7426595536658403328"},
+    {"date": "29 Jan 2026", "title": "🔬 Our first pillar: Discovery & Breeding", "type": "Science explainers", "impressions": 916, "clicks": 26, "reactions": 21, "comments": 0, "reposts": 3, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7422562040319303680"},
+    {"date": "23 Jan 2026", "title": "Potatoes in Practice is back for 2026, delivered through and chaired by us at the National Potato Innovation…", "type": "Events & conferences", "impressions": 311, "clicks": 9, "reactions": 11, "comments": 0, "reposts": 2, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7420409417218572288"},
+    {"date": "22 Jan 2026", "title": "🥔 Did you know? Potatoes are more powerful than you might think.", "type": "Science explainers", "impressions": 2060, "clicks": 68, "reactions": 66, "comments": 0, "reposts": 9, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7420052371768090624"},
+    {"date": "20 Jan 2026", "title": "📍 Tomorrow | APHA Plant Health Annual Technical Meeting", "type": "Events & conferences", "impressions": 185, "clicks": 5, "reactions": 6, "comments": 0, "reposts": 0, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7419299409613602817"},
+    {"date": "12 Jan 2026", "title": "📍 APHA Plant Health Annual Technical Meeting | 20 January 2026", "type": "Events & conferences", "impressions": 642, "clicks": 31, "reactions": 17, "comments": 1, "reposts": 2, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7416399802634223616"},
+    {"date": "06 Jan 2026", "title": "🧑‍🔬🌱 Building skills for the future of the potato industry", "type": "People & visits", "impressions": 1558, "clicks": 41, "reactions": 8, "comments": 0, "reposts": 1, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7414225988055666688"},
+    {"date": "22 Dec 2025", "title": "Season’s greetings from everyone at NPIC! Thank you for your support and collaboration throughout the year.", "type": "Awareness days & seasonal", "impressions": 134, "clicks": 0, "reactions": 1, "comments": 0, "reposts": 0, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7408816185862930433"},
+    {"date": "17 Dec 2025", "title": "Nothing brings the nation together at Christmas quite like perfectly crisp roast potatoes.", "type": "Awareness days & seasonal", "impressions": 355, "clicks": 18, "reactions": 14, "comments": 0, "reposts": 0, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7406985294844989440"},
+    {"date": "15 Dec 2025", "title": "Our NPIC Director Ian Toth visited the CUPGRA Conference in Cambridge last week, gaining valuable insight…", "type": "Events & conferences", "impressions": 441, "clicks": 96, "reactions": 14, "comments": 0, "reposts": 1, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7406268043204403200"},
+    {"date": "11 Dec 2025", "title": "Inside the National Potato Innovation Centre (NPIC) 🌱🥔", "type": "Science explainers", "impressions": 1132, "clicks": 345, "reactions": 16, "comments": 0, "reposts": 2, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7404850967000600576"}
+  ],
+
+  // Dashed markers on the monthly chart: index into months[]
+  annotations: [
+    { month: 0, label: "Page launch" },
+    { month: 4, label: "Deputy Director announced" },
+    { month: 8, label: "Potatoes in Practice" }
+  ],
+
+  highlights: [
+    { when: "11 Dec 2025", title: "Page launch", text: "The ‘Inside NPIC’ carousel introduced the centre’s three pillars. It had the second-highest engagement rate of the year (32%), as people clicked through the slides." },
+    { when: "23 Feb 2026", title: "Most-seen post of the year", text: "Two new PhD opportunities reached 5,905 impressions, and 23 February was the busiest single day (2,649 impressions)." },
+    { when: "8 Apr 2026", title: "Deputy Director announced", text: "Professor Ingo Hein’s appointment reached 5,833 impressions and drew 19 comments, the most of any post." },
+    { when: "16 Jun 2026", title: "BBSRC funding news", text: "The Potato Leafroll Virus project post earned 184 reactions, the most of any post." },
+    { when: "Aug 2026", title: "Potatoes in Practice", text: "The strongest month on record: 18,571 impressions and 1,566 engagements at an 8.4% engagement rate." },
+    { when: "23 Nov 2026", title: "Potatoes on the Moon", text: "The best-performing science explainer: 3,970 impressions and 11 reposts, the most of any post." }
+  ],
+
+  recommendations: [
+    { title: "Lead with research and people news", text: "Research and funding posts averaged 3,144 impressions each, and people and visits posts 2,074. Event posts averaged 1,134. These are the stories the network shares furthest." },
+    { title: "Use fewer, stronger event posts", text: "Events made up 40 of the 94 posts (43%). Fold repeat reminders into one announcement and one recap per event. Recaps with photos and video performed best." },
+    { title: "Keep at least two posts a week", text: "Every month with 9 or more posts passed 14,000 impressions. September (5 posts) and October (6 posts) fell to 8,347 and 10,605." },
+    { title: "Invite conversation", text: "Comments and reposts make up under 2% of engagement. Ending posts with a question and tagging the researchers and partners involved gives people a reason to reply and share." },
+    { title: "Make more short video", text: "Only 3 posts were video, yet all three engaged above the page average. One or two short field or lab clips a month would add variety." }
+  ]
+};
+</script>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="toolbar">
+      <span class="eyebrow">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+        LinkedIn performance report
+      </span>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle dark mode">◐ Theme</button>
+    </div>
+    <h1>NPIC on LinkedIn: our first year</h1>
+    <p class="lede" id="lede"></p>
+    <div class="meta">
+      <span>Reporting period: <strong id="period"></strong></span>
+      <span>Prepared by: <strong id="preparedBy"></strong></span>
+      <span>Published: <strong id="published"></strong></span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section aria-labelledby="h-glance">
+    <div class="section-head"><h2 id="h-glance">The year at a glance</h2>
+      <p>All organic activity on the page in its first year. No posts were sponsored.</p></div>
+    <div class="kpis" id="kpis"></div>
+  </section>
+
+  <section aria-labelledby="h-reach">
+    <div class="section-head"><h2 id="h-reach">Reach over the year</h2>
+      <p>How often NPIC content appeared in LinkedIn feeds, and how each month performed.</p></div>
+    <div class="stack">
+      <div class="card">
+        <div class="card-head">
+          <div><h3>Weekly impressions</h3><div class="hint">Total impressions per week across all posts</div></div>
+          <div class="controls"><button class="link-btn" data-table-toggle="weeklyChart">Show table</button></div>
+        </div>
+        <div class="chart" id="weeklyChart"></div>
+        <p class="takeaway" id="weeklyTakeaway"></p>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div><h3 id="monthlyTitle">Monthly impressions</h3><div class="hint" id="monthlyHint"></div></div>
+          <div class="controls">
+            <div class="seg" role="group" aria-label="Metric" id="metricSeg"></div>
+            <button class="link-btn" data-table-toggle="monthlyChart">Show table</button>
+          </div>
+        </div>
+        <div class="chart" id="monthlyChart"></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-content">
+    <div class="section-head"><h2 id="h-content">What content worked</h2>
+      <p>Each of the 94 posts was grouped by topic. Engagement rates are similar across topics (6–7%). What varies is how far each post travels.</p></div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head"><div><h3>Average reach per post, by topic</h3><div class="hint">Mean impressions per post · posts and engagement rate shown under each topic</div></div></div>
+        <div class="hbars" id="contentTypes"></div>
+        <p class="takeaway" id="contentTakeaway"></p>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div><h3>Top 5 posts</h3><div class="hint" id="topHint"></div></div>
+          <div class="controls"><div class="seg" role="group" aria-label="Rank by" id="topSeg">
+            <button type="button" data-rank="impressions" aria-pressed="true">Most seen</button>
+            <button type="button" data-rank="rate" aria-pressed="false">Most engaging</button>
+          </div></div>
+        </div>
+        <div class="table-wrap"><table class="data" id="topPosts"></table></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-engage">
+    <div class="section-head"><h2 id="h-engage">How people engaged</h2>
+      <p>What engagement was made up of, and how it varied by the day a post went out.</p></div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head"><div><h3>Engagement mix</h3><div class="hint">Share of all engagements in the year</div></div></div>
+        <div class="hbars" id="mix"></div>
+        <p class="takeaway" id="mixTakeaway"></p>
+      </div>
+      <div class="card">
+        <div class="card-head"><div><h3>Engagement rate by posting day</h3><div class="hint">Weekdays only · number of posts under each day</div></div></div>
+        <div class="hbars" id="weekday"></div>
+        <p class="takeaway" id="weekdayTakeaway"></p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-moments">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head"><h3 id="h-moments">Key moments</h3></div>
+        <ul class="timeline" id="highlights"></ul>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Recommendations for year two</h3></div>
+        <div class="recs" id="recs"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Source: LinkedIn Page Analytics content export for the <span id="footName"></span> page, covering <span id="footPeriod"></span>. All dates are in UTC. Engagement rate = (clicks + reactions + comments + reposts) ÷ impressions.</p>
+    <p>Topics were assigned by hand from each post’s text. December 2025 and December 2026 are part-months.</p>
+    <p><a id="liLink" href="#" target="_blank" rel="noopener">View the NPIC LinkedIn page →</a></p>
+  </div>
+</footer>
+
+<div id="tip" role="tooltip"></div>
+
+<script>
+(() => {
+  const R = REPORT;
+  const $ = (s) => document.querySelector(s);
+  const fmt = n => Math.round(n).toLocaleString("en-GB");
+  const fmtK = n => n >= 10000 ? (n / 1000).toFixed(1).replace(/\.0$/, "") + "k" : fmt(n);
+  const pct = (n, d = 1) => n.toFixed(d) + "%";
+  const sum = a => a.reduce((x, y) => x + y, 0);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const NS = "http://www.w3.org/2000/svg";
+
+  /* ---------- Theme ---------- */
+  const root = document.documentElement;
+  try { const t = localStorage.getItem("npic-theme"); if (t) root.dataset.theme = t; } catch (e) {}
+  $("#themeBtn").addEventListener("click", () => {
+    const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = dark ? "light" : "dark";
+    try { localStorage.setItem("npic-theme", root.dataset.theme); } catch (e) {}
+  });
+
+  /* ---------- Derived figures ---------- */
+  const M = R.months.map(m => ({ ...m, engagements: m.clicks + m.reactions + m.comments + m.reposts }));
+  M.forEach(m => m.rate = m.engagements / m.impressions * 100);
+  const P = R.posts.map(p => {
+    const eng = p.clicks + p.reactions + p.comments + p.reposts;
+    return { ...p, eng, rate: p.impressions ? eng / p.impressions * 100 : 0 };
+  });
+  const T = { impressions: sum(M.map(m => m.impressions)), clicks: sum(M.map(m => m.clicks)), reactions: sum(M.map(m => m.reactions)),
+              comments: sum(M.map(m => m.comments)), reposts: sum(M.map(m => m.reposts)), posts: P.length };
+  T.eng = T.clicks + T.reactions + T.comments + T.reposts;
+  T.rate = T.eng / T.impressions * 100;
+  const W = R.weeks.map(w => w[1]);
+  const half = Math.floor(W.length / 2);
+  const h1 = sum(W.slice(0, half)) / half, h2 = sum(W.slice(half)) / (W.length - half);
+  const peak = M.reduce((a, b) => b.impressions > a.impressions ? b : a);
+
+  /* ---------- Header ---------- */
+  $("#period").textContent = R.period; $("#footPeriod").textContent = R.period;
+  $("#preparedBy").textContent = R.preparedBy;
+  $("#published").textContent = R.published;
+  $("#footName").textContent = R.pageName;
+  $("#liLink").href = R.linkedinUrl;
+  $("#lede").textContent =
+    `In its first year, NPIC published ${T.posts} LinkedIn posts. They were seen ${fmt(T.impressions)} times and earned ${fmt(T.eng)} engagements, ` +
+    `a ${pct(T.rate)} engagement rate. Weekly reach in the second half of the year was ${Math.round((h2 / h1 - 1) * 100)}% higher than in the first.`;
+
+  /* ---------- KPIs ---------- */
+  const kpis = [
+    { label: "Impressions", value: fmtK(T.impressions), sub: `Peak month: ${peak.full}` },
+    { label: "Engagements", value: fmt(T.eng), sub: "Clicks, reactions, comments & reposts" },
+    { label: "Engagement rate", value: pct(T.rate), sub: "Engagements ÷ impressions" },
+    { label: "Posts published", value: fmt(T.posts), sub: `≈ ${(T.posts / 52).toFixed(1)} per week` },
+    { label: "Clicks", value: fmt(T.clicks), sub: `${pct(T.clicks / T.impressions * 100)} click-through rate` },
+    { label: "Weekly reach", value: `<span style="color:var(--good)">+${Math.round((h2 / h1 - 1) * 100)}%</span>`, sub: "Second half of the year vs first" }
+  ];
+  $("#kpis").innerHTML = kpis.map(k =>
+    `<div class="kpi"><div class="label">${k.label}</div><div class="value">${k.value}</div><div class="sub">${k.sub}</div></div>`).join("");
+
+  /* ---------- Tooltip ---------- */
+  const tip = $("#tip");
+  function showTip(html, x, y) {
+    tip.innerHTML = html; tip.classList.add("show");
+    const r = tip.getBoundingClientRect();
+    let left = x + 14, top = y - r.height - 12;
+    if (left + r.width > innerWidth - 8) left = x - r.width - 14;
+    if (top < 8) top = y + 16;
+    tip.style.left = left + "px"; tip.style.top = top + "px";
+  }
+  const hideTip = () => tip.classList.remove("show");
+
+  /* ---------- SVG helpers ---------- */
+  function el(tag, attrs = {}, parent) {
+    const n = document.createElementNS(NS, tag);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  function niceMax(v) {
+    const p = Math.pow(10, Math.floor(Math.log10(v))), m = v / p;
+    const steps = [1, 1.2, 1.6, 2, 2.4, 3, 4, 5, 6, 8, 10];
+    return steps.find(s => s >= m) * p;
+  }
+  function frame(c, height, top = 22) {
+    c.innerHTML = "";
+    const Wd = Math.max(c.clientWidth, 300), H = height;
+    const m = { t: top, r: 12, b: 28, l: 46 };
+    const svg = el("svg", { viewBox: `0 0 ${Wd} ${H}`, role: "img" }, c);
+    return { svg, W: Wd, H, m, iw: Wd - m.l - m.r, ih: H - m.t - m.b };
+  }
+  function yAxis(f, max, tickFmt) {
+    for (let i = 0; i <= 4; i++) {
+      const v = max * i / 4, y = f.m.t + f.ih - f.ih * i / 4;
+      el("line", { x1: f.m.l, x2: f.W - f.m.r, y1: y, y2: y, class: i ? "gridline" : "axis-line" }, f.svg);
+      el("text", { x: f.m.l - 8, y: y + 4, "text-anchor": "end" }, f.svg).textContent = tickFmt(v);
+    }
+  }
+  function renderTable(c, head, rows) {
+    c.innerHTML = `<div class="table-wrap"><table class="data"><thead><tr>${head.map((h, i) => `<th class="${i ? "r" : ""}">${h}</th>`).join("")}</tr></thead>
+      <tbody>${rows.map(r => `<tr>${r.map((v, i) => `<td class="${i ? "r" : ""}">${v}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  }
+
+  /* ---------- Weekly line ---------- */
+  function drawWeekly() {
+    const c = $("#weeklyChart");
+    if (c.dataset.table === "1") return renderTable(c, ["Week starting", "Impressions"], R.weeks.map(w => [w[0], fmt(w[1])]));
+    const f = frame(c, 250);
+    f.svg.setAttribute("aria-label", "Line chart of weekly impressions over the year");
+    const max = niceMax(Math.max(...W) * 1.05), n = W.length;
+    const xs = i => f.m.l + 6 + (f.iw - 12) * i / (n - 1);
+    const ys = v => f.m.t + f.ih - f.ih * v / max;
+    yAxis(f, max, fmtK);
+    // month ticks
+    let lastMon = "";
+    R.weeks.forEach((w, i) => {
+      const mon = w[0].split(" ")[1];
+      if (mon !== lastMon) {
+        lastMon = mon;
+        if (f.W < 560 && ["Jan","Mar","May","Jul","Sep","Nov"].indexOf(mon) < 0) return;
+        el("text", { x: xs(i), y: f.H - 8, "text-anchor": "start" }, f.svg).textContent = mon;
+      }
+    });
+    // half-year averages (reference lines)
+    [[0, half, h1], [half, n, h2]].forEach(([a, b, v]) => {
+      el("line", { x1: xs(a), x2: xs(b - 1), y1: ys(v), y2: ys(v), stroke: "var(--text-3)", "stroke-dasharray": "4 4", "stroke-width": 1 }, f.svg);
+    });
+    el("text", { x: xs(half), y: ys(h2) - 6, "text-anchor": "start", class: "annot" }, f.svg).textContent = `2nd-half avg ${fmt(h2)}/wk`;
+    el("text", { x: xs(0), y: ys(h1) - 6, "text-anchor": "start", class: "annot" }, f.svg).textContent = `1st-half avg ${fmt(h1)}/wk`;
+    const pts = W.map((v, i) => [xs(i), ys(v)]);
+    el("path", { d: `M${pts[0][0]},${ys(0)} ` + pts.map(p => `L${p[0]},${p[1]}`).join(" ") + ` L${pts[n - 1][0]},${ys(0)} Z`, fill: "var(--series-1)", opacity: .08 }, f.svg);
+    el("path", { d: "M" + pts.map(p => p.join(",")).join(" L"), fill: "none", stroke: "var(--series-1)", "stroke-width": 2, "stroke-linejoin": "round" }, f.svg);
+    const cross = el("line", { y1: f.m.t, y2: f.m.t + f.ih, stroke: "var(--text-3)", opacity: 0 }, f.svg);
+    const dot = el("circle", { r: 5, fill: "var(--series-1)", stroke: "var(--surface)", "stroke-width": 2, opacity: 0 }, f.svg);
+    const hit = el("rect", { x: f.m.l, y: f.m.t, width: f.iw, height: f.ih, fill: "transparent" }, f.svg);
+    hit.addEventListener("pointermove", e => {
+      const b = f.svg.getBoundingClientRect(), sx = (e.clientX - b.left) * f.W / b.width;
+      const i = Math.max(0, Math.min(n - 1, Math.round((sx - f.m.l - 6) / ((f.iw - 12) / (n - 1)))));
+      cross.setAttribute("x1", pts[i][0]); cross.setAttribute("x2", pts[i][0]); cross.setAttribute("opacity", .5);
+      dot.setAttribute("cx", pts[i][0]); dot.setAttribute("cy", pts[i][1]); dot.setAttribute("opacity", 1);
+      showTip(`Week of ${R.weeks[i][0]}<br><b>${fmt(W[i])}</b> impressions`, e.clientX, e.clientY);
+    });
+    hit.addEventListener("pointerleave", () => { cross.setAttribute("opacity", 0); dot.setAttribute("opacity", 0); hideTip(); });
+  }
+  $("#weeklyTakeaway").innerHTML = `Average weekly impressions rose from <strong>${fmt(h1)}</strong> in the first half of the year to <strong>${fmt(h2)}</strong> in the second. Spikes line up with big announcements, but the baseline between them also rose.`;
+
+  /* ---------- Monthly bars ---------- */
+  const METRICS = {
+    impressions: { label: "Impressions", title: "Monthly impressions", hint: "Times posts were shown in feeds", get: m => m.impressions, f: fmt, axis: fmtK },
+    rate:        { label: "Engagement rate", title: "Monthly engagement rate", hint: "Engagements ÷ impressions. December 2025 is high because of low volume and launch clicks", get: m => m.rate, f: v => pct(v), axis: v => pct(v, 0) },
+    clicks:      { label: "Clicks", title: "Monthly clicks", hint: "Clicks on posts, links and the page name", get: m => m.clicks, f: fmt, axis: fmtK },
+    reactions:   { label: "Reactions", title: "Monthly reactions", hint: "Likes and other reactions", get: m => m.reactions, f: fmt, axis: fmtK },
+    posts:       { label: "Posts", title: "Posts published per month", hint: "Organic posts created in each month", get: m => m.posts, f: fmt, axis: v => fmt(v) }
+  };
+  let metric = "impressions";
+  $("#metricSeg").innerHTML = Object.entries(METRICS).map(([k, m]) =>
+    `<button type="button" data-metric="${k}" aria-pressed="${k === metric}">${m.label}</button>`).join("");
+  $("#metricSeg").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    metric = b.dataset.metric;
+    $("#metricSeg").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    drawMonthly();
+  });
+
+  function drawMonthly() {
+    const X = METRICS[metric], c = $("#monthlyChart");
+    $("#monthlyTitle").textContent = X.title;
+    $("#monthlyHint").textContent = X.hint + " · Dec 2025 and Dec 2026 are part-months";
+    if (c.dataset.table === "1") return renderTable(c, ["Month", "Posts", "Impressions", "Clicks", "Reactions", "Comments", "Reposts", "Eng. rate"],
+      M.map(m => [m.full + (m.partial ? ` <small style="color:var(--text-3)">(${m.partial})</small>` : ""), m.posts, fmt(m.impressions), fmt(m.clicks), fmt(m.reactions), m.comments, m.reposts, pct(m.rate)]));
+    const f = frame(c, 290, 36);
+    f.svg.setAttribute("aria-label", `Bar chart of ${X.title.toLowerCase()}`);
+    const vals = M.map(X.get);
+    const max = niceMax(Math.max(...vals) * 1.05);
+    const n = M.length, band = f.iw / n, bw = Math.min(34, band * .62);
+    const xs = i => f.m.l + band * i + band / 2;
+    const ys = v => f.m.t + f.ih - f.ih * v / max;
+    yAxis(f, max, X.axis);
+    M.forEach((m, i) => { if (f.W < 560 && i % 2 && i !== n - 1) return;
+      el("text", { x: xs(i), y: f.H - 8, "text-anchor": "middle" }, f.svg).textContent = f.W < 560 ? m.label.replace(/ ’\d\d/, "") : m.label; });
+    const full = vals.map((v, i) => M[i].partial ? -Infinity : v);
+    const pk = full.indexOf(Math.max(...full));
+    (R.annotations || []).forEach(a => {
+      const x = xs(a.month);
+      el("line", { x1: x, x2: x, y1: 16, y2: f.m.t + f.ih, class: "annot-line" }, f.svg);
+      el("text", { x: a.month === 0 ? x - bw / 2 : x, y: 11, "text-anchor": a.month === 0 ? "start" : "middle", class: "annot" }, f.svg)
+        .textContent = f.W < 560 ? a.label.split(" ")[0] : a.label;
+    });
+    vals.forEach((v, i) => {
+      const x = xs(i) - bw / 2, y = ys(v), h = f.m.t + f.ih - y, r = Math.min(4, h);
+      const op = M[i].partial ? .45 : (i === pk ? 1 : .78);
+      const bar = el("path", { d: `M${x},${y + h} V${y + r} Q${x},${y} ${x + r},${y} H${x + bw - r} Q${x + bw},${y} ${x + bw},${y + r} V${y + h} Z`, fill: "var(--series-1)", opacity: op }, f.svg);
+      if (i === pk) el("text", { x: xs(i), y: y - 6, "text-anchor": "middle", style: "fill:var(--text);font-weight:600" }, f.svg).textContent = X.axis(v);
+      const hit = el("rect", { x: xs(i) - band / 2, y: f.m.t, width: band, height: f.ih, fill: "transparent" }, f.svg);
+      hit.addEventListener("pointermove", e => {
+        bar.setAttribute("opacity", 1);
+        showTip(`${M[i].full}${M[i].partial ? ` <span style="opacity:.7">(${M[i].partial})</span>` : ""}<br><b>${X.f(v)}</b> ${X.label.toLowerCase()}<br>${M[i].posts} posts · ${fmt(M[i].impressions)} impressions`, e.clientX, e.clientY);
+      });
+      hit.addEventListener("pointerleave", () => { bar.setAttribute("opacity", op); hideTip(); });
+    });
+  }
+
+  document.querySelectorAll("[data-table-toggle]").forEach(b => b.addEventListener("click", () => {
+    const c = document.getElementById(b.dataset.tableToggle);
+    const on = c.dataset.table !== "1"; c.dataset.table = on ? "1" : "0";
+    b.textContent = on ? "Show chart" : "Show table";
+    drawAll();
+  }));
+
+  /* ---------- Horizontal bars ---------- */
+  function hbars(items, valFmt, maxOverride) {
+    const max = maxOverride || Math.max(...items.map(i => i.v));
+    return items.map(i => `<div class="hbar">
+      <span class="name">${esc(i.name)}${i.note ? `<small>${esc(i.note)}</small>` : ""}</span>
+      <span class="track"><span class="fill" style="width:${(i.v / max * 100).toFixed(1)}%"></span></span>
+      <span class="val">${valFmt(i.v)}</span></div>`).join("");
+  }
+
+  // Topics
+  const topics = {};
+  P.forEach(p => { const t = topics[p.type] ||= { name: p.type, posts: 0, impr: 0, eng: 0 }; t.posts++; t.impr += p.impressions; t.eng += p.eng; });
+  const topicList = Object.values(topics).map(t => ({ name: t.name, v: t.impr / t.posts, note: `${t.posts} posts · ${pct(t.eng / t.impr * 100)} eng.`, posts: t.posts }))
+    .sort((a, b) => b.v - a.v);
+  $("#contentTypes").innerHTML = hbars(topicList, fmt);
+  const ev = topics["Events & conferences"];
+  $("#contentTakeaway").innerHTML = `Events & conferences made up <strong>${ev.posts} of ${T.posts}</strong> posts, but research news earned nearly three times as many impressions per post, and people stories nearly twice as many.`;
+
+  // Top posts
+  function drawTop(mode) {
+    let list;
+    if (mode === "rate") { list = P.filter(p => p.impressions >= 500).sort((a, b) => b.rate - a.rate); $("#topHint").textContent = "By engagement rate, posts with 500+ impressions"; }
+    else { list = [...P].sort((a, b) => b.impressions - a.impressions); $("#topHint").textContent = "By impressions"; }
+    $("#topPosts").innerHTML = `<thead><tr><th></th><th>Post</th><th class="r">Impr.</th><th class="r">Eng.</th></tr></thead><tbody>${
+      list.slice(0, 5).map((p, i) => `<tr><td class="rank">${i + 1}</td>
+        <td><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a>
+        <div class="post-meta"><span class="pill">${esc(p.type)}</span><span>${esc(p.date)}</span></div></td>
+        <td class="r">${fmt(p.impressions)}</td><td class="r">${pct(p.rate)}</td></tr>`).join("")}</tbody>`;
+  }
+  $("#topSeg").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    $("#topSeg").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    drawTop(b.dataset.rank);
+  });
+  drawTop("impressions");
+
+  // Engagement mix
+  const mix = [["Clicks", T.clicks], ["Reactions", T.reactions], ["Comments", T.comments], ["Reposts", T.reposts]]
+    .map(([name, v]) => ({ name, v: v / T.eng * 100, note: `${fmt(v)} in total` }));
+  $("#mix").innerHTML = hbars(mix, v => pct(v), 100);
+  $("#mixTakeaway").innerHTML = `People mostly <strong>click and react</strong>. Comments and reposts together make up just ${pct((T.comments + T.reposts) / T.eng * 100)} of engagement, so there is room to start more conversations.`;
+
+  // Weekday
+  const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
+  const wd = days.map(d => ({ name: d, posts: 0, impr: 0, eng: 0 }));
+  P.forEach(p => { const [dd, mon, yy] = p.date.split(" "); const dt = new Date(Date.UTC(+yy, "JanFebMarAprMayJunJulAugSepOctNovDec".indexOf(mon) / 3, +dd)); const i = dt.getUTCDay() - 1; if (i >= 0 && i < 5) { wd[i].posts++; wd[i].impr += p.impressions; wd[i].eng += p.eng; } });
+  const wdl = wd.map(d => ({ name: d.name, v: d.eng / d.impr * 100, note: `${d.posts} posts` }));
+  $("#weekday").innerHTML = hbars(wdl, v => pct(v));
+  const best = [...wdl].sort((a, b) => b.v - a.v);
+  $("#weekdayTakeaway").innerHTML = `<strong>${best[0].name}</strong> and <strong>${best[1].name}</strong> posts engaged best. Wednesday had the most posts but the lowest rate. The differences are small, so treat this as a guide, not a rule.`;
+
+  /* ---------- Highlights & recs ---------- */
+  $("#highlights").innerHTML = R.highlights.map(h =>
+    `<li><span class="when">${esc(h.when)}</span><div><h4>${esc(h.title)}</h4><p>${esc(h.text)}</p></div></li>`).join("");
+  $("#recs").innerHTML = R.recommendations.map(r =>
+    `<div class="rec"><div><h4>${esc(r.title)}</h4><p>${esc(r.text)}</p></div></div>`).join("");
+
+  function drawAll() { drawWeekly(); drawMonthly(); }
+  drawAll();
+  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(drawAll, 120); });
+})();
+</script>
+</body>
+</html>
