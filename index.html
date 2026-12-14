@@ -147,7 +147,7 @@
    ========================================================================== */
 const REPORT = {
   pageName: "National Potato Innovation Centre (NPIC)",
-  period: "8 December 2025 – 7 December 2026",
+  period: "8 December 2025 – 12 December 2026",
   preparedBy: "Harvey Whitehead",
   published: "December 2026",
   linkedinUrl: "https://www.linkedin.com/showcase/national-potato-innovation-centre",
@@ -165,7 +165,7 @@ const REPORT = {
     {"label": "Sep", "full": "September 2026", "impressions": 8347, "clicks": 298, "reactions": 169, "comments": 3, "reposts": 3, "posts": 5},
     {"label": "Oct", "full": "October 2026", "impressions": 10605, "clicks": 240, "reactions": 231, "comments": 3, "reposts": 0, "posts": 6},
     {"label": "Nov", "full": "November 2026", "impressions": 14421, "clicks": 496, "reactions": 341, "comments": 10, "reposts": 4, "posts": 11},
-    {"label": "Dec ’26", "full": "December 2026", "impressions": 1901, "clicks": 67, "reactions": 68, "comments": 2, "reposts": 1, "posts": 1, "partial": "1–7 Dec only"}
+    {"label": "Dec ’26", "full": "December 2026", "impressions": 4209, "clicks": 75, "reactions": 122, "comments": 2, "reposts": 1, "posts": 3, "partial": "1–12 Dec only"}
   ],
   weeks: [ // [week starting, impressions]
     ["08 Dec 2025", 623],
@@ -219,9 +219,12 @@ const REPORT = {
     ["09 Nov 2026", 2749],
     ["16 Nov 2026", 2940],
     ["23 Nov 2026", 5461],
-    ["30 Nov 2026", 1913]
+    ["30 Nov 2026", 1913],
+    ["7 Dec 2026", 2746],
   ],
   posts: [
+    {"date": "10 Dec 2026", "title": "❄️🥔 Why do potatoes need the right temperature in winter?", "type": "Science explainers", "impressions": 1283, "clicks": 37, "reactions": 31, "comments": 0, "reposts": 1, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7536737997031899136"},
+    {"date": "08 Dec 2026", "title": "Your chips are more scientifically interesting than you think 🍟", "type": "Science explainers", "impressions": 783, "clicks": 9, "reactions": 20, "comments": 0, "reposts": 2, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7536053164505092096"},
     {"date": "03 Dec 2026", "title": "🥔 NPIC at British Potato Confex 2026!", "type": "Events & conferences", "impressions": 1046, "clicks": 29, "reactions": 35, "comments": 0, "reposts": 2, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7534187299840888832"},
     {"date": "25 Nov 2026", "title": "🌏 Strengthening international collaborations in potato research", "type": "International collaboration", "impressions": 1109, "clicks": 31, "reactions": 29, "comments": 1, "reposts": 0, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7531338210732318721"},
     {"date": "25 Nov 2026", "title": "🔬 Research Spotlight | Alasdair Chisholm - CIC-START PhD Researcher", "type": "People & visits", "impressions": 636, "clicks": 23, "reactions": 16, "comments": 0, "reposts": 2, "url": "https://www.linkedin.com/feed/update/urn:li:activity:7531288481478856705"},
@@ -370,6 +373,205 @@ const REPORT = {
       <p>All organic activity on the page in its first year. No posts were sponsored.</p></div>
     <div class="kpis" id="kpis"></div>
   </section>
+
+  <!-- ============ FOLLOWER GROWTH CARD ============
+       Data: LinkedIn Page Analytics followers export, 13 Dec 2025 – 12 Dec 2026.
+       Paste inside <main>, e.g. directly above <section aria-labelledby="h-reach">. -->
+  <section aria-labelledby="h-followers">
+    <div class="section-head"><h2 id="h-followers">Followers</h2>
+      <p>How the page’s audience grew over the year, and who they are.</p></div>
+    <div class="card">
+      <div class="card-head" style="flex-direction:column;align-items:stretch">
+        <div><h3 id="folTitle"></h3><div class="hint" id="folHint"></div></div>
+        <div class="controls" style="justify-content:space-between">
+          <div class="seg" role="group" aria-label="Follower view" id="folSeg"></div>
+          <button class="link-btn" id="folTableBtn" type="button">Show table</button>
+        </div>
+      </div>
+      <div class="chart" id="folChart"></div>
+      <p class="takeaway" id="folTakeaway"></p>
+    </div>
+  </section>
+
+  <script>
+  (() => {
+    /* ---- Data from the followers export ---- */
+    const FOL = {"start": "2025-12-13", "daily": [5, 0, 3, 1, 3, 2, 3, 0, 3, 0, 1, 3, 1, 0, 2, 0, 1, 0, 1, 2, 1, 0, 1, 1, 3, 0, 0, 1, 0, 0, 0, 0, 0, 0, 2, 0, 1, 1, 0, 0, 6, 15, 4, 5, 4, 0, 2, 4, 5, 4, 5, 1, 1, 3, 0, 0, 0, 2, 0, 0, 9, 3, 3, 3, 1, 0, 4, 5, 1, 1, 0, 0, 49, 46, 11, 7, 4, 3, 2, 2, 3, 1, 4, 2, 2, 0, 6, 1, 5, 1, 2, 1, 1, 18, 8, 5, 2, 1, 0, 2, 0, 0, 2, 3, 1, 2, 0, 1, 16, 4, 3, 1, 1, 2, 0, 6, 45, 20, 8, 8, 6, 5, 5, 2, 3, 1, 0, 2, 2, 3, 2, 0, 0, 1, 4, 0, 5, 7, 0, 0, 1, 1, 2, 1, 2, 1, 3, 0, 0, 16, 11, 12, 6, 11, 10, 2, 15, 17, 21, 9, 7, 10, 5, 1, 10, 10, 6, 6, 2, 8, 5, 2, 7, 4, 3, 4, 0, 1, 0, 3, 1, 1, 0, 2, 2, 21, 15, 3, 2, 1, 2, 2, 1, 4, 2, 1, 3, 2, 9, 7, 2, 3, 2, 1, 0, 5, 4, 1, 4, 2, 2, 0, 3, 5, 2, 2, 2, 2, 3, 1, 3, 4, 5, 2, 3, 0, 2, 5, 0, 2, 1, 1, 2, 2, 2, 11, 22, 12, 8, 7, 9, 10, 8, 3, 2, 6, 4, 0, 10, 4, 2, 0, 4, 3, 4, 15, 4, 3, 3, 3, 2, 1, 1, 1, 2, 5, 1, 1, 1, 7, 2, 4, 1, 0, 1, 2, 1, 7, 0, 0, 1, 1, 1, 0, 0, 1, 0, 1, 1, 0, 1, 3, 2, 1, 0, 2, 0, 0, 2, 1, 0, 1, 2, 1, 1, 10, 4, 4, 0, 2, 1, 0, 6, 4, 0, 1, 3, 1, 2, 4, 1, 3, 2, 3, 1, 0, 5, 3, 11, 3, 0, 2, 4, 5, 3, 2, 0, 1, 3, 1, 2, 4, 2, 4, 0, 6, 20, 16, 8, 6, 3, 4, 3, 3, 0, 5, 4, 1, 1, 3, 1, 3, 7, 0, 2], "jobs": [["Research", 349], ["Education", 151], ["Business Development", 141], ["Operations", 116], ["Sales", 61], ["Engineering", 45], ["Media and Communication", 39], ["Information Technology", 35]], "seniority": [["Senior", 503], ["Entry", 368], ["Director", 124], ["Manager", 93], ["Training", 71], ["VP", 36], ["CXO", 32], ["Owner", 32], ["Partner", 8], ["Unpaid", 2]], "industry": [["Research Services", 241], ["Higher Education", 235], ["Farming", 171], ["Biotechnology Research", 93], ["Food and Beverage Manufacturing", 72], ["Government Administration", 44], ["Agricultural Chemical Manufacturing", 39], ["Agriculture, Construction, Mining Machinery Manufacturing", 36]], "location": [["Dundee, United Kingdom", 56], ["Edinburgh, United Kingdom", 45], ["London, United Kingdom", 22], ["Glasgow, United Kingdom", 21], ["Aberdeen, United Kingdom", 20], ["Delhi, India", 19], ["Ahmedabad, India", 16], ["Norwich, United Kingdom", 16]], "size": [["1 employee", 12], ["2-10 employees", 112], ["11-50 employees", 177], ["51-200 employees", 153], ["201-500 employees", 101], ["501-1000 employees", 114], ["1001-5000 employees", 207], ["5001-10000 employees", 86], ["10001+ employees", 125]], "totals": {"jobs": 1155, "seniority": 1269, "size": 1087}};
+
+    const $ = id => document.getElementById(id);
+    const fmt = n => Math.round(n).toLocaleString("en-GB");
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const NS = "http://www.w3.org/2000/svg";
+    const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    const MONF = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+    /* ---- Derived series ---- */
+    const [y0, m0, d0] = FOL.start.split("-").map(Number);
+    const days = FOL.daily.map((v, i) => { const d = new Date(Date.UTC(y0, m0 - 1, d0 + i)); return { d, v }; });
+    let run = 0; days.forEach(x => x.cum = (run += x.v));
+    const total = run;
+    const label = d => `${d.getUTCDate()} ${MON[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+    const months = [];
+    days.forEach(x => {
+      const key = x.d.getUTCFullYear() + "-" + x.d.getUTCMonth();
+      let m = months[months.length - 1];
+      if (!m || m.key !== key) months.push(m = { key, y: x.d.getUTCFullYear(), mo: x.d.getUTCMonth(), v: 0, n: 0 });
+      m.v += x.v; m.n++; m.cum = x.cum;
+    });
+    months.forEach(m => {
+      const dim = new Date(Date.UTC(m.y, m.mo + 1, 0)).getUTCDate();
+      m.partial = m.n < dim;
+      m.full = `${MONF[m.mo]} ${m.y}`;
+      m.label = MON[m.mo] + (m.mo === 11 ? " ’" + String(m.y).slice(2) : "");
+    });
+    const full = months.filter(m => !m.partial);
+    const peakM = full.reduce((a, b) => b.v > a.v ? b : a);
+    const topDays = [...days].sort((a, b) => b.v - a.v);
+    const ANN = [
+      { date: "2026-02-23", label: "PhD opportunities" },
+      { date: "2026-04-08", label: "Deputy Director" },
+      { date: "2026-08-06", label: "Planting-date explainer" }
+    ];
+
+    /* ---- Views ---- */
+    const share = (v, t) => t ? ` · ${(v / t * 100).toFixed(0)}%` : "";
+    const VIEWS = {
+      growth:   { label: "Growth", title: "Followers gained over the year", hint: `Running total of new followers since ${label(days[0].d)}`, kind: "line",
+                  takeaway: `The page gained <strong>${fmt(total)}</strong> followers in the year. The steepest climbs came on 23–24 February, around the PhD opportunities post (95 followers in two days), and on 8 April, when the Deputy Director was announced (45).` },
+      monthly:  { label: "Per month", title: "New followers per month", hint: "Followers gained in each month · Dec 2025 and Dec 2026 are part-months", kind: "bars",
+                  takeaway: `<strong>${peakM.full}</strong> was the biggest month, with ${fmt(peakM.v)} new followers. The average was ${fmt(full.reduce((s, m) => s + m.v, 0) / full.length)} a month.` },
+      jobs:     { label: "Job function", title: "Followers by job function", hint: "Top 8 · share of followers with this information", kind: "list", items: FOL.jobs, total: FOL.totals.jobs,
+                  takeaway: `Researchers are the largest group, at 30% of followers who list a job function. Education and business development come next.` },
+      seniority:{ label: "Seniority", title: "Followers by seniority", hint: "Share of followers with this information", kind: "list", items: FOL.seniority, total: FOL.totals.seniority,
+                  takeaway: `Most followers are senior-level or early-career. Nearly 1 in 5 are directors, VPs, owners, partners or C-suite.` },
+      industry: { label: "Industry", title: "Followers by industry", hint: "Top 8 industries · number of followers", kind: "list", items: FOL.industry,
+                  takeaway: `The audience is a mix of research, universities and farming, with food manufacturing and government also represented.` },
+      location: { label: "Location", title: "Followers by location", hint: "Top 8 areas · number of followers", kind: "list", items: FOL.location,
+                  takeaway: `The core audience is in Scotland, led by Dundee and Edinburgh. India also appears in the top locations.` },
+      size:     { label: "Company size", title: "Followers by company size", hint: "Employees at the follower’s organisation", kind: "list", items: FOL.size, total: FOL.totals.size, keepOrder: true,
+                  takeaway: `Followers come from organisations of every size, from small agribusinesses to large institutions.` }
+    };
+    let view = "growth", table = false;
+    $("folSeg").innerHTML = Object.entries(VIEWS).map(([k, v]) => `<button type="button" data-view="${k}" aria-pressed="${k === view}">${v.label}</button>`).join("");
+    $("folSeg").addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return;
+      view = b.dataset.view;
+      $("folSeg").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+      draw();
+    });
+    $("folTableBtn").addEventListener("click", () => { table = !table; $("folTableBtn").textContent = table ? "Show chart" : "Show table"; draw(); });
+
+    /* ---- Helpers ---- */
+    const tip = () => document.getElementById("tip");
+    function showTip(html, x, y) {
+      const t = tip(); if (!t) return;
+      t.innerHTML = html; t.classList.add("show");
+      const r = t.getBoundingClientRect();
+      let left = x + 14, top = y - r.height - 12;
+      if (left + r.width > innerWidth - 8) left = x - r.width - 14;
+      if (top < 8) top = y + 16;
+      t.style.left = left + "px"; t.style.top = top + "px";
+    }
+    const hideTip = () => { const t = tip(); if (t) t.classList.remove("show"); };
+    function el(tag, a = {}, p) { const n = document.createElementNS(NS, tag); for (const k in a) n.setAttribute(k, a[k]); if (p) p.appendChild(n); return n; }
+    function niceMax(v) { const p = Math.pow(10, Math.floor(Math.log10(v))), m = v / p; return [1, 1.2, 1.6, 2, 2.4, 3, 4, 5, 6, 8, 10].find(s => s >= m) * p; }
+    function frame(c, H, top) {
+      c.innerHTML = "";
+      const W = Math.max(c.clientWidth, 300), m = { t: top, r: 12, b: 28, l: 46 };
+      const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" }, c);
+      return { svg, W, H, m, iw: W - m.l - m.r, ih: H - m.t - m.b };
+    }
+    function yAxis(f, max) {
+      for (let i = 0; i <= 4; i++) {
+        const y = f.m.t + f.ih - f.ih * i / 4;
+        el("line", { x1: f.m.l, x2: f.W - f.m.r, y1: y, y2: y, class: i ? "gridline" : "axis-line" }, f.svg);
+        el("text", { x: f.m.l - 8, y: y + 4, "text-anchor": "end" }, f.svg).textContent = fmt(max * i / 4);
+      }
+    }
+    function tableHTML(head, rows) {
+      return `<div class="table-wrap"><table class="data"><thead><tr>${head.map((h, i) => `<th class="${i ? "r" : ""}">${h}</th>`).join("")}</tr></thead>
+        <tbody>${rows.map(r => `<tr>${r.map((v, i) => `<td class="${i ? "r" : ""}">${v}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    }
+
+    /* ---- Renderers ---- */
+    function drawLine(c) {
+      const f = frame(c, 270, 24);
+      f.svg.setAttribute("aria-label", `Line chart of followers gained, reaching ${fmt(total)}`);
+      const n = days.length, max = niceMax(total * 1.08);
+      const xs = i => f.m.l + 6 + (f.iw - 12) * i / (n - 1), ys = v => f.m.t + f.ih - f.ih * v / max;
+      yAxis(f, max);
+      days.forEach((x, i) => { if (x.d.getUTCDate() !== 1) return;
+        const mo = x.d.getUTCMonth(); if (f.W < 560 && mo % 2) return;
+        el("text", { x: xs(i), y: f.H - 8, "text-anchor": "middle" }, f.svg).textContent = MON[mo]; });
+      ANN.forEach(a => {
+        const i = days.findIndex(x => x.d.toISOString().slice(0, 10) === a.date); if (i < 0) return;
+        el("line", { x1: xs(i), x2: xs(i), y1: f.m.t - 8, y2: f.m.t + f.ih, class: "annot-line" }, f.svg);
+        if (f.W >= 560) el("text", { x: xs(i) + 4, y: f.m.t - 10, class: "annot" }, f.svg).textContent = a.label;
+      });
+      const pts = days.map((x, i) => [xs(i), ys(x.cum)]);
+      el("path", { d: `M${pts[0][0]},${ys(0)} ` + pts.map(p => `L${p[0]},${p[1]}`).join(" ") + ` L${pts[n - 1][0]},${ys(0)} Z`, fill: "var(--series-1)", opacity: .08 }, f.svg);
+      el("path", { d: "M" + pts.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" L"), fill: "none", stroke: "var(--series-1)", "stroke-width": 2, "stroke-linejoin": "round" }, f.svg);
+      const last = pts[n - 1];
+      el("circle", { cx: last[0], cy: last[1], r: 4.5, fill: "var(--series-1)", stroke: "var(--surface)", "stroke-width": 2 }, f.svg);
+      el("text", { x: last[0] - 8, y: last[1] - 10, "text-anchor": "end", style: "fill:var(--text);font-weight:600" }, f.svg).textContent = fmt(total);
+      const cross = el("line", { y1: f.m.t, y2: f.m.t + f.ih, stroke: "var(--text-3)", opacity: 0 }, f.svg);
+      const dot = el("circle", { r: 5, fill: "var(--series-1)", stroke: "var(--surface)", "stroke-width": 2, opacity: 0 }, f.svg);
+      const hit = el("rect", { x: f.m.l, y: f.m.t, width: f.iw, height: f.ih, fill: "transparent" }, f.svg);
+      hit.addEventListener("pointermove", e => {
+        const b = f.svg.getBoundingClientRect(), sx = (e.clientX - b.left) * f.W / b.width;
+        const i = Math.max(0, Math.min(n - 1, Math.round((sx - f.m.l - 6) / ((f.iw - 12) / (n - 1)))));
+        cross.setAttribute("x1", pts[i][0]); cross.setAttribute("x2", pts[i][0]); cross.setAttribute("opacity", .5);
+        dot.setAttribute("cx", pts[i][0]); dot.setAttribute("cy", pts[i][1]); dot.setAttribute("opacity", 1);
+        showTip(`${label(days[i].d)}<br><b>${fmt(days[i].cum)}</b> followers gained<br>+${days[i].v} that day`, e.clientX, e.clientY);
+      });
+      hit.addEventListener("pointerleave", () => { cross.setAttribute("opacity", 0); dot.setAttribute("opacity", 0); hideTip(); });
+    }
+    function drawBars(c) {
+      const f = frame(c, 270, 24);
+      f.svg.setAttribute("aria-label", "Bar chart of new followers per month");
+      const n = months.length, max = niceMax(Math.max(...months.map(m => m.v)) * 1.05);
+      const band = f.iw / n, bw = Math.min(34, band * .62), xs = i => f.m.l + band * i + band / 2, ys = v => f.m.t + f.ih - f.ih * v / max;
+      yAxis(f, max);
+      months.forEach((m, i) => {
+        if (!(f.W < 560 && i % 2 && i !== n - 1))
+          el("text", { x: xs(i), y: f.H - 8, "text-anchor": "middle" }, f.svg).textContent = f.W < 560 ? m.label.replace(/ ’\d\d/, "") : m.label;
+        const x = xs(i) - bw / 2, y = ys(m.v), h = f.m.t + f.ih - y, r = Math.min(4, h);
+        const op = m.partial ? .45 : (m === peakM ? 1 : .78);
+        const bar = el("path", { d: `M${x},${y + h} V${y + r} Q${x},${y} ${x + r},${y} H${x + bw - r} Q${x + bw},${y} ${x + bw},${y + r} V${y + h} Z`, fill: "var(--series-1)", opacity: op }, f.svg);
+        if (m === peakM) el("text", { x: xs(i), y: y - 6, "text-anchor": "middle", style: "fill:var(--text);font-weight:600" }, f.svg).textContent = fmt(m.v);
+        const hit = el("rect", { x: xs(i) - band / 2, y: f.m.t, width: band, height: f.ih, fill: "transparent" }, f.svg);
+        hit.addEventListener("pointermove", e => { bar.setAttribute("opacity", 1);
+          showTip(`${m.full}${m.partial ? ' <span style="opacity:.7">(part-month)</span>' : ""}<br><b>+${fmt(m.v)}</b> new followers<br>${fmt(m.cum)} gained by month end`, e.clientX, e.clientY); });
+        hit.addEventListener("pointerleave", () => { bar.setAttribute("opacity", op); hideTip(); });
+      });
+    }
+    function drawList(c, V) {
+      const items = V.keepOrder ? V.items : [...V.items].sort((a, b) => b[1] - a[1]);
+      const max = Math.max(...items.map(i => i[1]));
+      c.innerHTML = `<div class="hbars">${items.map(([name, v]) => `<div class="hbar">
+          <span class="name">${esc(name)}${V.total ? `<small>${v / V.total < .005 ? "<1" : (v / V.total * 100).toFixed(0)}% of followers</small>` : ""}</span>
+          <span class="track"><span class="fill" style="width:${(v / max * 100).toFixed(1)}%"></span></span>
+          <span class="val">${fmt(v)}</span></div>`).join("")}</div>`;
+    }
+
+    function draw() {
+      const V = VIEWS[view], c = $("folChart");
+      $("folTitle").textContent = V.title; $("folHint").textContent = V.hint; $("folTakeaway").innerHTML = V.takeaway;
+      if (table) {
+        if (V.kind === "list") c.innerHTML = tableHTML(["", "Followers"].concat(V.total ? ["Share"] : []),
+          V.items.map(([nm, v]) => [esc(nm), fmt(v)].concat(V.total ? [(v / V.total * 100).toFixed(1) + "%"] : [])));
+        else c.innerHTML = tableHTML(["Month", "New followers", "Gained to date"],
+          months.map(m => [m.full + (m.partial ? ' <small style="color:var(--text-3)">(part)</small>' : ""), fmt(m.v), fmt(m.cum)]));
+        return;
+      }
+      if (V.kind === "line") drawLine(c); else if (V.kind === "bars") drawBars(c); else drawList(c, V);
+    }
+    draw();
+    let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if (VIEWS[view].kind !== "list" && !table) draw(); }, 120); });
+  })();
+  </script>
+  <!-- ============ END FOLLOWER GROWTH CARD ============ -->
+
 
   <section aria-labelledby="h-reach">
     <div class="section-head"><h2 id="h-reach">Reach over the year</h2>
